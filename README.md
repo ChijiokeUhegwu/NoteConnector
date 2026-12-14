@@ -37,19 +37,34 @@ There is **no HTTP server, no database, no API keys, and nothing hosted online**
 
 ## 3. Getting Started
 
-### Prerequisites
+You can install NoteConnector in two ways: download the pre-built `.mcpb` extension from **GitHub Releases** (fastest), or build from a fresh **Git clone**.
+
+### Option 1: Install Pre-Built Extension from GitHub Releases (Fastest)
+
+If you just want to use NoteConnector in Claude Desktop without cloning the repository or running build commands:
+
+1. Ensure **Node.js `>= 18`** and **Claude Desktop** are installed on your machine.
+2. Go to the [Releases page](https://github.com/ChijiokeUhegwu/NoteConnector/releases) and download **`NoteConnector.mcpb`** from the latest release assets.
+3. Open **Claude Desktop** → **Settings → Extensions**.
+4. Drag and drop `NoteConnector.mcpb` into the Extensions window (or select the file to install) and enable it.
+
+---
+
+### Option 2: Build & Run from Source (Fresh Clone)
+
+#### Prerequisites
 
 - **Git**
 - **Node.js `>= 18`** and **npm** (verify with `node -v` and `npm -v`)
 - **Claude Desktop** (to use the tools inside Claude)
 
-### Step-by-Step Setup (From a Fresh Clone)
+#### Step-by-Step Setup
 
 Run these commands in order from your terminal:
 
 ```bash
 # 1. Clone the repository and enter the project directory
-git clone <your-repo-url>
+git clone https://github.com/ChijiokeUhegwu/NoteConnector.git
 cd NoteConnector
 
 # 2. Enter the server directory and install dependencies
@@ -62,7 +77,7 @@ npm run build
 
 At this point, the compiled MCP server entry point is ready at `server/build/index.js`.
 
-### Verify the Server Locally (Optional)
+#### Verify the Server Locally (Optional)
 
 Test both tools over `stdio` using the official MCP Inspector CLI before connecting Claude Desktop:
 
@@ -77,13 +92,11 @@ npx --yes @modelcontextprotocol/inspector --cli node build/index.js --method too
 npx --yes @modelcontextprotocol/inspector --cli node build/index.js --method tools/call --tool-name list_notes
 ```
 
----
+#### Connect Your Local Build to Claude Desktop
 
-### Connect to Claude Desktop
+Choose **either** Option A (package your own `.mcpb` extension) or Option B (manual JSON config).
 
-Choose **either** Option A (recommended one-file extension) or Option B (manual JSON config).
-
-#### Option A: Package & Install as a `.mcpb` Extension (Recommended)
+##### Option A: Package & Install as a `.mcpb` Extension
 
 From the repository root (`NoteConnector/`):
 
@@ -107,7 +120,7 @@ This creates `NoteConnector.mcpb` in the repository root. Install it in Claude D
 2. Go to **Settings → Extensions**.
 3. Drag and drop `NoteConnector.mcpb` into the Extensions window (or select it to install) and enable it.
 
-#### Option B: Manual `claude_desktop_config.json` Setup
+##### Option B: Manual `claude_desktop_config.json` Setup
 
 1. Open your Claude Desktop configuration file:
    - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
