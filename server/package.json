@@ -1,0 +1,29 @@
+{
+  "name": "note-connector-mcp-server",
+  "version": "1.0.0",
+  "description": "Local stdio MCP server for saving and listing markdown notes in ~/claude-notes",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "note-connector": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "notes",
+    "stdio"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+server/build/
+dist/
+*.tsbuildinfo
+
+# Packaged extension bundles (built via `mcpb pack .` or published in Releases)
+*.mcpb
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

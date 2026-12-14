@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "note-connector",
+  "display_name": "NoteConnector",
+  "version": "1.0.0",
+  "description": "Save and list local Markdown notes in ~/claude-notes via a local stdio MCP server.",
+  "long_description": "NoteConnector is a local-only stdio MCP server for Claude Desktop that saves Markdown notes into ~/claude-notes and lists saved note titles without any HTTP server or external hosting.",
+  "author": {
+    "name": "Chijioke Uhegwu"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/build/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/build/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "save_note",
+      "description": "Save a note as a Markdown (.md) file inside the user's ~/claude-notes directory."
+    },
+    {
+      "name": "list_notes",
+      "description": "Return the titles of all Markdown notes currently saved in the user's ~/claude-notes directory."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "notes",
+    "markdown",
+    "local",
+    "stdio"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

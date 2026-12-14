@@ -1,0 +1,4 @@
+# Exclude TypeScript source and dev-only dependencies from the runtime .mcpb bundle
+server/src/
+server/node_modules/typescript/
+server/node_modules/@types/
